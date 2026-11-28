@@ -91,6 +91,82 @@ public class LL {
         size++ ;
     }
 
+    public void insertRandom(int val , int index){
+        if(index == 0){
+            insertFirst(val);
+            return; 
+        }
+
+        if(index == size){
+            insertLast(val);
+            return;
+        }
+
+        Node temp = head ; 
+        for(int i = 1 ; i < index ; i++){
+            temp = temp.next ;
+        }
+
+        Node node = new Node(val , temp.next);
+        temp.next = node ; 
+
+        size++ ; 
+    }
+
+    public int deleteFirst(){
+        int val = head.value ;
+        head = head.next ;
+
+        if(head == null){
+            tail = null ; 
+        } 
+        size-- ; 
+        return val ;
+    }
+
+    public Node get(int index){
+        Node temp = head ; 
+        for(int i = 0 ; i < index; i++){
+            temp = temp.next ; 
+        }
+
+        return temp ; 
+    }
+
+    public int deleteLast(){
+        if(size <= 1){
+            return deleteFirst();
+        }
+
+        Node secondLast = get(size - 2);
+        int val = tail.value ; 
+        tail = secondLast ; 
+        tail.next = null ; 
+
+        size-- ; 
+        return val ;
+    }
+
+    /**
+     * Deleting the random value from the linked list
+     */
+    public int deleteRandom(int index){
+        if(index == 0){
+            return deleteFirst();
+        }
+
+        if(index == size - 1){
+            return deleteLast();
+        }
+    
+        Node prev = get(index - 1);
+        int val = prev.next.value ; 
+        prev.next = prev.next.next ; 
+        size-- ; 
+
+        return val ; 
+    } 
+
     /**
      * Prints the entire list in the form {@code v1 -> v2 -> ... -> null}.
      *
